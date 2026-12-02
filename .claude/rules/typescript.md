@@ -1,0 +1,1 @@
+strict typing, naming, error handling.

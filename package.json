@@ -1,0 +1,34 @@
+{
+  "name": "agentsphere",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": { 
+    "dev":"tsx packages/agent/src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.23.0",
+  "type": "module",
+  "dependencies": {
+    "@langchain/mcp-adapters": "^2.0.3",
+    "@langchain/openai": "^1.8.5",
+    "deepagents": "^1.17.1",
+    "dotenv": "^18.0.10",
+    "langchain": "^1.6.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
