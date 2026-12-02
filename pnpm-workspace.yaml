@@ -1,2 +1,11 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
 allowBuilds:
-  esbuild: set this to true or false
+  esbuild: true
+  msgpackr-extract: true
+minimumReleaseAgeExclude:
+  - '@clerk/backend@3.35.0'
+  - '@clerk/shared@4.51.0'
+  - bullmq@6.7.11
+  - langsmith@0.14.3

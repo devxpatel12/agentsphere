@@ -1,0 +1,33 @@
+{
+  "name": "@agentsphere/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "pnpm -w exec eslint src",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@agentsphere/config": "workspace:*",
+    "dotenv": "^16.5.0",
+    "zod": "^4.3.6",
+    "@agentsphere/database": "workspace:*",
+    "@agentsphere/shared": "workspace:*",
+    "@clerk/backend": "^3.35.0",
+    "@hono/node-server": "^1.14.4",
+    "@hono/zod-validator": "^0.9.1",
+    "bullmq": "^6.7.11",
+    "hono": "^4.13.23",
+    "ioredis": "^5.6.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "^4.23.15",
+    "vitest": "^3.2.4"
+  }
+}

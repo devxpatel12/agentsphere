@@ -1,15 +1,13 @@
 {
   "name": "agentsphere",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": { 
-    "dev":"tsx packages/agent/src/index.ts",
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=20.10.0",
+    "pnpm": ">=12.0.0"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -17,18 +15,38 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.23.0",
-  "type": "module",
+  "scripts": {
+    "dev": "pnpm --parallel --filter './apps/*' dev",
+    "build": "pnpm --filter './packages/*' build && pnpm --filter './apps/*' build",
+    "typecheck": "pnpm --recursive typecheck",
+    "lint": "eslint apps/api/src apps/worker/src packages/config/src packages/shared/src packages/database/src",
+    "test": "pnpm --recursive test",
+    "test:integration": "pnpm --recursive test:integration",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,yaml,yml}\" --ignore-path .gitignore",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md,yaml,yml}\" --ignore-path .gitignore",
+    "db:generate": "pnpm --filter @agentsphere/database generate",
+    "db:migrate": "pnpm --filter @agentsphere/database migrate"
+  },
   "dependencies": {
+    "@langchain/langgraph": "^1.7.6",
+    "@langchain/langgraph-checkpoint": "^1.2.3",
+    "@langchain/langgraph-sdk": "^1.17.0",
     "@langchain/mcp-adapters": "^2.0.3",
     "@langchain/openai": "^1.8.5",
     "deepagents": "^1.17.1",
     "dotenv": "^18.0.10",
-    "langchain": "^1.6.8"
+    "langchain": "^1.6.8",
+    "langsmith": "^0.14.3"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@eslint/js": "^9.0.0",
+    "globals": "^16.0.0",
+    "@types/node": "^22",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.5.3",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^5.8.3"
   }
 }
